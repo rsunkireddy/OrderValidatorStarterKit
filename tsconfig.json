@@ -7,12 +7,12 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "outDir": "./dist",
-    "rootDir": "./src"
-    // "typeRoots": [
-    //   "./node_modules/@types",
-    //   "./typings"
-    // ]
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "*": ["*", "src/*"]
+    }
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "config/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }

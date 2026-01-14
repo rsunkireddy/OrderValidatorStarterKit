@@ -1,6 +1,8 @@
 import { APIGatewayProxyHandler } from 'aws-lambda';
 import 'dotenv/config'
 import { Order } from '@kibocommerce/rest-sdk/clients/Commerce'
+import axios from 'axios';
+import config from '../config';
 
 interface Message {
   messageType: string;
@@ -48,6 +50,24 @@ export const main: APIGatewayProxyHandler = async (event) => {
 };
 
 async function processResponse(response: ValidationResponse, order: Order) {
-  return response
+  try {
+    console.log("Validating Order",order.id);
+    const { url: apiUrl, timeout } = config.fraudValidationApi;
+    const apiResponse = await axios.post(apiUrl, order, { timeout });
+    
+    if (apiResponse.data) {
+      response = { ...response, ...apiResponse.data };
+    }
+    
+    return response;
+  } catch (error) {
+    console.error('Error calling validation API:', error);
+    response.messages.push({
+      messageType: 'error',
+      message: 'Error during fraud validation check'
+    });
+    response.status = 'Review';
+    return response;
+  }
 }
 

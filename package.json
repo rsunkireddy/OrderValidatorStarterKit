@@ -7,10 +7,11 @@
     "build": "tsc",
     "deploy_dev": "npm run build && serverless deploy --stage dev",
     "deploy_prod": "npm run build && serverless deploy --stage prod",
-    "start": "npm run build && serverless offline"
+    "start": "npm run build && npx serverless offline --noPrependStageInUrl"
   },
   "dependencies": {
-    "@kibocommerce/rest-sdk": "^1.0.0"
+    "@kibocommerce/rest-sdk": "^1.0.0",
+    "axios": "^1.13.2"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.92",

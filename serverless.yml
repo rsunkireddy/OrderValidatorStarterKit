@@ -2,16 +2,16 @@ service: order-validator-starter-kit
 
 provider:
   name: aws
-  runtime: nodejs20.x
+  runtime: nodejs16.x
   stage: ${opt:stage, 'dev'}
   region: ${opt:region, 'us-east-1'}
 
 functions:
   validateOrder:
-    handler: dist/handler.main
+    handler: dist/src/handler.main
     events:
       - http:
-          path: validateOrder
+          path: /dev/validateOrder
           method: post
 
 plugins:
